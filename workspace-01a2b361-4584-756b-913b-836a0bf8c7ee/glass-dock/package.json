@@ -1,0 +1,21 @@
+{
+  "name": "stilldock",
+  "version": "1.0.0",
+  "description": "A minimal glass dock for Windows",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^34.5.8",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.example.stilldock",
+    "productName": "Stilldock",
+    "files": ["index.html", "main.js", "preload.js", "package.json"],
+    "win": { "target": "portable" }
+  }
+}
