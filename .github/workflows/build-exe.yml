@@ -1,0 +1,31 @@
+name: Build Glass Dock EXE
+
+on:
+  workflow_dispatch: # আপনি নিজে বাটনে ক্লিক করে রান করতে পারবেন
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies & Build EXE
+        working-directory: ./glass-dock
+        run: |
+          npm install
+          npx electron-builder --win portable
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Glass-Dock-Windows-EXE
+          path: glass-dock/dist/*.exe
